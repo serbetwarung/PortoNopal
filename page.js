@@ -28,6 +28,7 @@ function show(id, focus = true) {
   const [en, enText, href, idn, idText] = places[id];
   card.querySelector('h2').textContent = t(en, idn); card.querySelector('p').textContent = t(enText, idText); card.querySelector('a').href = href; card.querySelector('a').textContent = id === 'padi' ? t('Ask Padi', 'Tanya Padi') : t('Read more', 'Selengkapnya');
   if (focus) card.querySelector('h2').focus({ preventScroll: true });
+  if (id && card.getBoundingClientRect().bottom > innerHeight) card.scrollIntoView({ block: 'end' });  // short phones
 }
 pins.forEach(p => p.onclick = () => show(p.dataset.p === now ? null : p.dataset.p));
 $('#tour').onclick = () => show(order[0]);

@@ -406,16 +406,23 @@ function hero() {
   const view = { yaw: Math.PI / 4, pitch: 0.56, zoom: 1, look: new T.Vector3(0, 0.5, 0) };
   const goal = { yaw: view.yaw, zoom: 1, look: view.look.clone() };
   let W = 1, H = 1, unitPx = 40, shift = [0, 0];
+  const hello = $('.hello');
   const size = () => {
-    W = stage.clientWidth; H = stage.clientHeight;
+    W = stage.clientWidth;
+    // On phones the scene starts below the buttons, with room for the name labels; short screens get a taller stage
+    const u = W * 1.02 / 17, mid = hello.offsetTop + hello.offsetHeight + u * 4.4 + 110;
+    stage.style.minHeight = W > 600 ? '' : Math.ceil(mid + u * 6 + 76) + 'px';
+    H = stage.clientHeight;
     r.setSize(W, H, false);
     const wide = W > 900;
-    unitPx = wide ? Math.min(W * 0.595 / 17, H * 0.84 / 12) : Math.min(W * 1.02 / 17, H * 0.6 / 11);
-    shift = wide ? [W * 0.198, H * 0.02] : [0, H * 0.14];
+    unitPx = wide ? Math.min(W * 0.595 / 17, H * 0.84 / 12) : Math.min(u, H * 0.6 / 11);
+    shift = wide ? [W * 0.198, H * 0.02] : [0, W > 600 ? H * 0.17 : Math.max(H * 0.17, mid - H / 2)];
   };
-  new ResizeObserver(() => { size(); if (still) draw(0, 0); }).observe(stage);
+  const watch = new ResizeObserver(() => { size(); if (still) draw(0, 0); }); watch.observe(stage); watch.observe(hello);
 
-  const v = new T.Vector3(), labels = [...document.querySelectorAll('#pins button')];
+  const v = new T.Vector3(), tags = [...document.querySelectorAll('#pins button')].map((l, order) => ({ l, order, id: l.dataset.p, moves: +['drone', 'padi'].includes(l.dataset.p), w: 80, h: 30, x: 0, y: 0, lift: 0 }));
+  const fit = new ResizeObserver(() => { tags.forEach(g => { g.w = g.l.offsetWidth; g.h = g.l.offsetHeight; }); if (still) draw(0, 0); });
+  tags.forEach(g => fit.observe(g.l));
   let ndvi = false, active = null, clock = 0;
   function draw(dt, t) {
     const k = still ? 1 : 1 - Math.exp(-dt * 4.5);
@@ -448,9 +455,25 @@ function hero() {
     dusk(dt, u, sy);
     r.render(scene, cam);
 
-    for (const l of labels) {
-      const at = places[l.dataset.p].at; typeof at === 'function' ? v.copy(at()) : v.fromArray(at); v.project(cam);
-      l.style.transform = `translate(${((v.x + 1) / 2 * W).toFixed(1)}px,${((1 - v.y) / 2 * H).toFixed(1)}px) translate(-50%,-100%)`;
+    // Name labels: things that move come last, and any label that would cover another rises above it on a longer stem
+    const placed = [];
+    for (const g of tags) {
+      const at = places[g.id].at; typeof at === 'function' ? v.copy(at()) : v.fromArray(at); v.project(cam);
+      g.px = (v.x + 1) / 2 * W; g.y = (1 - v.y) / 2 * H;
+      g.x = W > 900 ? g.px : T.MathUtils.clamp(g.px, g.w / 2 + 4, Math.max(g.w / 2 + 4, W - g.w / 2 - 4));
+    }
+    tags.sort((a, b) => a.moves - b.moves || (a.moves ? a.order - b.order : b.y - a.y));
+    for (const g of tags) {
+      let top = g.y;
+      if (!active) for (let again = true; again;) {
+        again = false;
+        for (const o of placed) if (Math.abs(g.x - o.x) < (g.w + o.w) / 2 + 3 && top > o.top - o.h - 3 && top - g.h - 3 < o.top) { top = o.top - o.h - 3.5; again = true; }
+      }
+      placed.push({ x: g.x, w: g.w, h: g.h, top });
+      g.lift = still || !dt ? g.y - top : lerp(g.lift, g.y - top, 1 - Math.exp(-dt * 9));
+      g.l.style.transform = `translate(${g.x.toFixed(1)}px,${(g.y - g.lift).toFixed(1)}px) translate(-50%,-100%)`;
+      g.l.style.setProperty('--stem', (g.lift + (W > 900 ? 10 : 8)).toFixed(1) + 'px'); g.l.style.setProperty('--off', (g.px - g.x).toFixed(1) + 'px');
+      g.l.style.zIndex = Math.round(Math.max(0, g.y - g.lift));
     }
   }
 
