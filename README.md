@@ -1,5 +1,7 @@
 # Naufal Fattah Rizqi: portfolio
 
+**Live site: [naufalfattah.vercel.app](https://naufalfattah.vercel.app)**
+
 Personal website covering software quality assurance, AWS cloud and AI on edge devices. It opens on a small 3D rice field you can turn, tour and switch to night. Available in English and Indonesian.
 
 ![The 3D rice field on the home page](assets/preview.jpg)
