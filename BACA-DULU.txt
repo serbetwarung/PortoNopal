@@ -1,0 +1,25 @@
+WEB PORTOFOLIO NAUFAL
+
+Melihat        : buka index.html di browser. Tidak perlu instal apa pun.
+Mengunggah     : belum online. Setelah punya alamat, jalankan dulu:  npm run online -- https://alamat-anda.com
+                 (mengisi alamat untuk pratinjau WhatsApp/LinkedIn dan Google, serta membuat sitemap.xml dan robots.txt)
+                 Lalu unggah semua file .html, style.css, lang.js, page.js, chat.js, keys.js, scene.js,
+                 sitemap.xml, robots.txt, dan folder assets.
+                 Folder src dan file package*.json tidak perlu diunggah.
+
+Studi kasus    : case-darbecoin.html, case-chatbot.html, case-keys.html
+CV             : ubah src/cv.html, lalu jalankan "npm run cv" (perlu Chrome atau Edge). Hasilnya dua PDF di folder assets.
+Simulasi kunci : keys.js
+Ubah teks      : index.html
+Ubah sertifikat, organisasi, dan teks tur 3D : page.js
+Ubah warna     : baris :root di atas style.css
+Ubah adegan 3D : src/scene.js, lalu jalankan "npm install" (sekali) dan "npm run build".
+
+Bahasa         : teks Inggris ada di dalam tag, terjemahannya di atribut data-id tag yang sama. Mesinnya: lang.js.
+                 Di page.js, teks Indonesia ditulis setelah teks Inggris pada baris yang sama.
+                 Tautan langsung: index.html?lang=id atau index.html?lang=en
+
+
+Asisten Padi   : semua pengetahuan dan jawabannya ada di chat.js (PEST = hama, SIGN = gejala, PART = bagian tanaman).
+                 Berbasis aturan, berjalan di browser, tanpa server dan tanpa kunci API.
+                 Ciri hama mengikuti basis pengetahuan riset v1.6. Saran penanganan diringkas dari IRRI Rice Knowledge Bank.

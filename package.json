@@ -1,0 +1,10 @@
+{
+  "name": "naufal-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/scene.js --bundle --minify --format=iife --loader:.glb=binary --target=es2020 --outfile=scene.js",
+    "cv": "node src/cv.mjs",
+    "online": "node src/online.mjs"
+  },
+  "devDependencies": { "@fontsource-variable/schibsted-grotesk": "5.2.8", "esbuild": "0.25.9", "three": "0.180.0" }
+}

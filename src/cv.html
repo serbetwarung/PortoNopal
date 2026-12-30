@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CV - Naufal Fattah Rizqi</title>
+<!-- Public CV. No home address or phone number on purpose. Rebuild the PDFs with: npm run cv -->
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900}
+@page{size:A4;margin:15mm 16mm}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:9.6pt/1.45 "Schibsted Grotesk",Arial,sans-serif;color:#10291f}
+#lang{display:none}
+h1{font-size:25pt;font-weight:850;letter-spacing:-.02em;line-height:1}
+.who{font-size:11.5pt;font-weight:650;margin-top:5pt}
+.how{margin-top:3pt}a{color:#10291f}
+h2{font-size:12.5pt;font-weight:800;margin:13pt 0 5pt;padding-top:5pt;border-top:1.4pt solid #10291f;break-after:avoid}
+.r{display:grid;grid-template-columns:1fr auto;column-gap:10pt;margin-top:7pt;break-after:avoid}
+h2+.r{margin-top:0}
+.r b{font-size:10.4pt}.r span{color:#4b6257}.r i{grid-column:1/-1;font-style:normal;color:#4b6257}
+ul{padding-left:12pt;margin-top:2pt}li{margin-top:1.5pt;break-inside:avoid}li::marker{color:#d63d22}
+.p{margin-top:5pt;break-inside:avoid}
+dl{break-inside:avoid;display:grid;grid-template-columns:auto 1fr;gap:3pt 12pt}dt{font-weight:700}
+</style></head><body><button id="lang"></button>
+<h1>Naufal Fattah Rizqi</h1>
+<p class="who" data-id="Quality assurance, cloud, dan AI di perangkat edge">Quality assurance, cloud and edge AI</p>
+<p class="how">Surabaya, Indonesia &nbsp;·&nbsp; <a href="mailto:naufalfattah111@gmail.com">naufalfattah111@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/naufalfrrr/">linkedin.com/in/naufalfrrr</a></p>
+
+<h2 data-id="Ringkasan">Summary</h2>
+<p data-id="Mahasiswa magister Teknik Informatika dan Komputer di PENS dengan pengalaman menguji dompet digital secara menyeluruh, bekerja dengan infrastruktur AWS, membantu asesmen kerentanan di BUMN, dan membangun chatbot AI yang berjalan di perangkat edge. Penulis atau penulis bersama empat publikasi tentang keamanan nirkabel dan edge computing.">Master's student in Computer and Informatics Engineering at PENS, with experience testing a mobile wallet end to end, working with AWS infrastructure, assisting vulnerability assessments at a state-owned company, and building an AI chatbot that runs on edge devices. Author or co-author of four papers on wireless security and edge computing.</p>
+
+<h2 data-id="Pengalaman kerja">Work experience</h2>
+<div class="r"><b data-id="Asisten riset">Research assistant</b><span data-id="Agustus 2025 – sekarang">August 2025 – present</span><i>Politeknik Elektronika Negeri Surabaya (PENS)</i></div>
+<ul><li data-id="Membangun chatbot diagnosis hama dan penyakit padi: deteksi berbasis gambar, hybrid RAG, dan penjelasan LLM, disajikan lewat FastAPI dan dikompresi untuk Raspberry Pi 5 dan Jetson Orin NX.">Built a diagnosis chatbot for rice pests and diseases: image-based detection, hybrid RAG and LLM explanations, served through FastAPI and compressed for Raspberry Pi 5 and Jetson Orin NX.</li>
+<li data-id="Mengembangkan HySKG, alur pembentukan kunci rahasia dari sinyal nirkabel. Pada tiga skenario luar ruang, ketidakcocokan kunci akhir 0.00% dan seluruh pemrosesan di bawah 60 ms di Raspberry Pi 5.">Developed HySKG, a pipeline that derives secret keys from wireless signals. Across three outdoor scenarios it reached 0.00% final key disagreement, with all processing under 60 ms on a Raspberry Pi 5.</li>
+<li data-id="Menyurvei lahan dengan drone, menyusun ortomosaik, dan membuat peta NDVI untuk menemukan area tanaman yang bermasalah.">Surveyed fields by drone, stitched orthomosaics and produced NDVI maps to locate stressed crops.</li></ul>
+<div class="r"><b data-id="Asisten dosen pascasarjana">Graduate teaching assistant</b><span data-id="Mei – Juni 2026">May – June 2026</span><i>PENS, Physical Layer Security</i></div>
+<ul><li data-id="Membawakan kuliah pengganti, menyusun modul praktis, serta menilai dan memberi umpan balik kepada mahasiswa sarjana.">Delivered lectures as a stand-in, prepared practical modules, and assessed undergraduates with feedback.</li></ul>
+<div class="r"><b data-id="Quality assurance engineer (lepas)">Quality assurance engineer (freelance)</b><span data-id="September – Desember 2025">September – December 2025</span><i>PT Risna Darbe Link, DarbeCoin</i></div>
+<ul><li data-id="Menguji fungsi dan alur registrasi bertahap, login, dasbor, dan profil pada dompet digital DarbeCoin.">Ran functional and flow tests on multi-step registration, login, dashboard and profile in the DarbeCoin mobile wallet.</li>
+<li data-id="Memverifikasi OTP, PIN 6 digit, dan aturan kata sandi, serta pembayaran QR dan isi saldo lewat BNI, BCA, Bank Jatim, dan QRIS.">Verified OTP, 6-digit PIN and password rules, plus QR payments and top-ups through BNI, BCA, Bank Jatim and QRIS.</li>
+<li data-id="Memvalidasi respons API (200, 401, 500) dan pesan kesalahan di aplikasi.">Validated API responses (200, 401, 500) and the error messages shown in the app.</li>
+<li data-id="Menyusun laporan pengujian akhir: use case, panduan pengguna, prasyarat, dan pemetaan kesalahan untuk tim pengembang.">Wrote the final test report: use cases, user guides, preconditions and error mapping for the development team.</li></ul>
+<div class="r"><b data-id="Magang cloud architect">Cloud architect intern</b><span data-id="Agustus – Desember 2024">August – December 2024</span><i>PT Techno International Mandira</i></div>
+<ul><li data-id="Bekerja dengan AWS EC2, S3, Lambda, dan RDS, dengan fokus pada keamanan, auto-scaling, dan toleransi kegagalan.">Worked with AWS EC2, S3, Lambda and RDS, with a focus on security, auto-scaling and fault tolerance.</li>
+<li data-id="Proyek tim Preventix, chatbot AI prediksi dini diabetes: ikut merancang, membangun, dan menguji sistem dengan Lambda, DynamoDB, S3, API Gateway, Bedrock, CloudFront, dan Route 53.">Team project Preventix, an AI chatbot for early diabetes prediction: contributed to design, build and testing on Lambda, DynamoDB, S3, API Gateway, Bedrock, CloudFront and Route 53.</li></ul>
+<div class="r"><b data-id="Magang cyber security engineer">Cyber security engineer intern</b><span data-id="Januari – Juni 2024">January – June 2024</span><i>PT PAL Indonesia (Persero)</i></div>
+<ul><li data-id="Membantu asesmen kerentanan sistem TI dan penyempurnaan kebijakan keamanan bersama tim TI, mengacu pada SKKNI.">Assisted with vulnerability assessments of IT systems and helped the IT team refine security policies, following SKKNI, the national competency standard.</li></ul>
+
+<h2 data-id="Keahlian">Skills</h2>
+<dl><dt data-id="Pengujian">Testing</dt><dd data-id="Pengujian fungsi dan alur, perancangan test case, validasi API dan pesan kesalahan, laporan pengujian">Functional and flow testing, test case design, API and error validation, test reporting</dd>
+<dt>Cloud</dt><dd>AWS (EC2, S3, Lambda, RDS, DynamoDB, API Gateway, Bedrock, CloudFront, Route 53)</dd>
+<dt data-id="AI dan edge">AI and edge</dt><dd data-id="Python, FastAPI, hybrid RAG, LLM, Raspberry Pi 5, Jetson Orin NX">Python, FastAPI, hybrid RAG, LLMs, Raspberry Pi 5, Jetson Orin NX</dd>
+<dt data-id="Alat lain">Other tools</dt><dd>Git, Figma, Qt, Cisco, Android Studio, VS Code, Windows, Linux</dd>
+<dt data-id="Bahasa">Languages</dt><dd data-id="Indonesia dan Inggris">Indonesian and English</dd></dl>
+
+<h2 data-id="Pendidikan">Education</h2>
+<div class="r"><b data-id="Magister Teknik Informatika dan Komputer">Master's in Computer and Informatics Engineering</b><span data-id="2025 – sekarang">2025 – present</span><i>Politeknik Elektronika Negeri Surabaya (PENS)</i></div>
+<div class="r"><b data-id="Sarjana Terapan Teknologi Rekayasa Internet">Bachelor of Applied Science in Internet Engineering Technology</b><span>2021 – 2025</span><i data-id="Politeknik Elektronika Negeri Surabaya (PENS), IPK 3.65 dari 4.00">Politeknik Elektronika Negeri Surabaya (PENS), GPA 3.65 of 4.00</i></div>
+
+<h2 data-id="Sertifikat pilihan">Selected certificates</h2>
+<ul><li data-id="AWS CendekiAwan: Cloud Architecture, TIMCorp-Academy, 2024">AWS CendekiAwan: Cloud Architecture, TIMCorp-Academy, 2024</li>
+<li data-id="Software Quality Assurance, PT Pro Sigmaka Mandiri (Prodemy), Februari 2025">Software Quality Assurance, PT Pro Sigmaka Mandiri (Prodemy), February 2025</li>
+<li data-id="Automation Testing, Functional Test, dan Test Design, MySkill, Januari 2025">Automation Testing, Functional Test and Test Design, MySkill, January 2025</li>
+<li data-id="Junior Network Administrator, Kominfo, Agustus 2024">Junior Network Administrator, Kominfo, August 2024</li></ul>
+
+<h2 data-id="Publikasi">Publications</h2>
+<p class="p">N. F. Rizqi, M. Yuliana, T. Karlita. An Enhanced RSSI-Based Secret Key Generation Framework for Secure Agricultural Edge-IoT Systems. IJIES, Vol. 19 No. 10, 2026 (Scopus Q2). <a href="https://doi.org/10.22266/ijies2026.1031.64">doi.org/10.22266/ijies2026.1031.64</a></p>
+<p class="p">N. F. Rizqi, M. Yuliana, T. Karlita. A Reconciliation-Efficient Secret Key Generation Scheme for Outdoor RSSI-Based Wireless Links. IES, 2026. <a href="https://doi.org/10.1109/IES71033.2026.11702754">doi.org/10.1109/IES71033.2026.11702754</a></p>
+<p class="p">W. N. Hidayat, M. Toharim, N. F. Rizqi, N. Jalilah, S. Sukaridhoto, I. Winarno. Dynamic Task Offloading in Hybrid Edge-Cloud Architecture for Industrial IoT. ICAST, 2026. <a href="https://doi.org/10.1109/iCAST69934.2026.11826718">doi.org/10.1109/iCAST69934.2026.11826718</a></p>
+<p class="p">N. F. Rizqi, M. Yuliana, A. Sudarsono. Implementation of a Secret Key Generation System for Static Multi-User Communication in Indoor Wireless Networks. IES, 2025. <a href="https://doi.org/10.1109/IES67184.2025.11161361">doi.org/10.1109/IES67184.2025.11161361</a></p>
+
+<h2 data-id="Kepemimpinan">Leadership</h2>
+<ul><li data-id="Ketua pelaksana Campus Expo, 2022: koordinasi panitia, jadwal, dan pemangku kepentingan">Executive chairperson, Campus Expo, 2022: committee, timeline and stakeholders</li>
+<li data-id="Koordinator humas TRI Expo, 2023: media, sponsor, dan mitra">Public relations coordinator, TRI Expo, 2023: media, sponsors and partners</li>
+<li data-id="Staf kewirausahaan himpunan mahasiswa telekomunikasi PENS, 2022 – 2024: anggaran dan desain produk">Entrepreneurship staff, PENS telecommunications student association, 2022 – 2024: budgets and product design</li></ul>
+<script src="../lang.js"></script></body></html>
